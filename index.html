@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOD MENU · ViciousLom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --on:#3ED68A; --on-line:#7DF2B6; --off:#6B655C; --off-line:#9B948A;
+    --knob:#FDFAF2; --hint-info:#4FE08A; --hint-warn:#F4B23E;
+    --text:#fff6d7; --soft:#ffe7a6;
+    --accent:#ffd45a; --active:#c8921e; --line:#ffd45a; --panel:#241905;
+  }
+  [data-theme="blue"]  {--accent:#43c7ff;--active:#1178c8;--line:#44c8ff;--panel:#061229;--text:#e9f8ff;--soft:#bdeaff;}
+  [data-theme="gold"]  {--accent:#ffd45a;--active:#c8921e;--line:#ffd45a;--panel:#241905;--text:#fff6d7;--soft:#ffe7a6;}
+  [data-theme="red"]   {--accent:#ff5a5a;--active:#c02a2a;--line:#ff6b6b;--panel:#260707;--text:#fff0f0;--soft:#ffc7c7;}
+  [data-theme="pink"]  {--accent:#ff77d7;--active:#d83aaa;--line:#ff8be3;--panel:#2a061c;--text:#fff0fb;--soft:#ffd1f1;}
+  [data-theme="violet"]{--accent:#b46cff;--active:#7b35d8;--line:#c58cff;--panel:#16072c;--text:#f7efff;--soft:#dec6ff;}
+  [data-theme="green"] {--accent:#86ff7e;--active:#16a043;--line:#86ff7e;--panel:#02140c;--text:#eafff0;--soft:#cfeedb;}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Fredoka',system-ui,sans-serif;
+    background:radial-gradient(120% 90% at 25% 0%,#2c5a2e,#143019 55%,#0a190e);
+    display:flex;justify-content:center;align-items:flex-start;padding:26px 14px 60px;color:var(--text)}
+
+  .menu{width:520px;max-width:100%;background:linear-gradient(180deg,var(--panel),#0c0904);
+    border:2px solid var(--line);border-radius:22px;padding:13px 13px 11px;position:relative;
+    box-shadow:0 0 0 4px rgba(0,0,0,.35),0 0 26px color-mix(in srgb,var(--accent) 45%,transparent);transition:.25s}
+  .head{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:16px;
+    padding:9px 13px;margin-bottom:11px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.25))}
+  .head .ttl{flex:1;text-align:center;font-size:1.4rem;font-weight:700;color:var(--accent);text-shadow:0 2px 0 rgba(0,0,0,.45)}
+  .x{width:40px;height:40px;border-radius:11px;border:2px solid var(--line);background:var(--active);
+    color:#fff;font-weight:700;font-size:1.15rem;display:grid;place-items:center;cursor:pointer}
+
+  .tabs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+  .tab{border:2px solid var(--line);border-radius:13px;background:rgba(0,0,0,.25);color:var(--soft);
+    font-family:inherit;font-size:.82rem;font-weight:600;padding:7px 8px;cursor:pointer;position:relative;transition:.15s}
+  .tab.active{background:var(--active);color:#fff}
+  .tab.active::after{content:"";position:absolute;left:18%;right:18%;bottom:-6px;height:4px;border-radius:3px;background:var(--line)}
+
+  .plan{margin:14px auto 2px;text-align:center;font-weight:600;font-size:1rem;color:var(--hint-info);
+    background:color-mix(in srgb,var(--hint-info) 9%,transparent);border:1px solid color-mix(in srgb,var(--hint-info) 28%,transparent);
+    border-radius:10px;padding:4px 12px;width:fit-content}
+  .plan b{font-weight:700}
+
+  .content{padding:10px 6px 4px;min-height:330px;display:flex;flex-direction:column}
+  .rows{display:flex;flex-direction:column;gap:13px;flex:1;justify-content:center}
+  .row{display:flex;align-items:center;gap:12px}
+  .row .lb{flex:1;font-size:1.1rem;font-weight:500;color:var(--text)}
+
+  .sw{width:74px;height:34px;border-radius:999px;border:2px solid var(--off-line);background:var(--off);
+    position:relative;flex:0 0 auto;cursor:pointer;transition:.2s;box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
+  .sw .k{position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:var(--knob);
+    box-shadow:0 2px 4px rgba(0,0,0,.45);transition:.2s;display:grid;place-items:center;font-size:.78rem;color:var(--off)}
+  .sw .t{position:absolute;top:0;height:100%;display:flex;align-items:center;font-size:.7rem;font-weight:700;color:#fff;right:9px}
+  .sw[aria-checked="true"]{background:var(--on);border-color:var(--on-line);box-shadow:0 0 12px rgba(62,214,138,.5)}
+  .sw[aria-checked="true"] .k{transform:translateX(38px);color:var(--on)}
+  .sw[aria-checked="true"] .t{right:auto;left:11px}
+
+  .staticon{flex:0 0 auto;background:var(--on);border:2px solid var(--on-line);color:#06301a;font-weight:700;
+    border-radius:12px;padding:8px 28px;font-size:.95rem;box-shadow:0 0 10px rgba(62,214,138,.4)}
+  .vipfix{flex:0 0 auto;background:var(--active);border:2px solid var(--line);color:#fff;font-weight:700;
+    border-radius:12px;padding:8px 22px;font-size:.95rem}
+
+  .seg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:0 0 auto}
+  .seg button{font-family:inherit;font-weight:600;font-size:.9rem;cursor:pointer;border:2px solid var(--line);
+    border-radius:13px;padding:7px 12px;background:rgba(0,0,0,.25);color:var(--soft);transition:.15s}
+  .seg button.sel{background:var(--active);color:#fff}
+
+  .stepper{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .stepper button{width:42px;height:40px;font-size:1.25rem;font-weight:700;cursor:pointer;border:2px solid var(--line);
+    border-radius:12px;background:rgba(0,0,0,.25);color:var(--soft)}
+  .stepper .v{min-width:56px;text-align:center;font-weight:700;border:2px solid var(--line);border-radius:12px;
+    padding:7px 0;background:var(--active);color:#fff}
+
+  .acts{display:flex;flex-direction:column;gap:10px;align-items:center}
+  .act{width:62%;font-family:inherit;font-weight:600;font-size:1rem;cursor:pointer;border:2px solid var(--line);
+    border-radius:13px;padding:10px;background:rgba(0,0,0,.25);color:var(--text)}
+  .act.filled{background:var(--active);color:#fff}
+  .pick{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+  .pick .pl{font-size:1.02rem;font-weight:500}
+  .pick button{font-family:inherit;font-weight:600;cursor:pointer;border:2px solid var(--line);border-radius:13px;
+    padding:6px 13px;background:rgba(0,0,0,.25);color:var(--soft)}
+  .pick button.sel{background:var(--active);color:#fff}
+
+  .hint{margin:13px 4px 6px;text-align:center;font-size:.9rem;font-weight:500;line-height:1.3}
+  .hint.info{color:var(--hint-info)} .hint.warn{color:var(--hint-warn)}
+  .foot{margin-top:8px;text-align:center;color:var(--soft);opacity:.8;font-size:.88rem}
+</style>
+</head>
+<body>
+
+<div class="menu" id="menu" data-theme="gold">
+  <div class="head">
+    <span style="font-size:1.45rem">🍄</span>
+    <span class="ttl">MOD MENU - ViciousLom</span>
+    <button class="x">X</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="plan" id="plan">Plano: <b>4d 10h</b></div>
+  <div class="content" id="content"></div>
+  <div class="foot">🐔 X or chicken button closes</div>
+</div>
+
+<script>
+const TABS=[["combat","⚔️ Combat"],["farm","🚜 Farm"],["park","🚗 Park"],["mine","⛏️ Mine"],
+            ["snow","❄️ Snow"],["auto","⚙️ Auto"],["vip","💎 VIP"],["sys","🛠️ Sys"],["speed","⚡ Speed"]];
+
+const T={
+ combat:{hint:"Abyssal Auto joins World Boss only when open and attempts > 0.",rows:[
+   {t:"sw",l:"Hit Kill / God Mode",on:false},{t:"sw",l:"General Speed",on:false},
+   {t:"sw",l:"Hide Text/Damage",on:false},{t:"sw",l:"Lite Mode",on:false},
+   {t:"sw",l:"Fast PvP Skip",on:false},{t:"sw",l:"Fast PvE",on:false},{t:"sw",l:"Abyssal",on:false}]},
+ farm:{hint:"Farm runs in background. Steal uses search list when ON.",rows:[
+   {t:"sw",l:"Plant ON/OFF",on:false},{t:"sw",l:"Crop Steal ON/OFF",on:false},
+   {t:"seg",l:"Set Plant",o:["Basic","Adv.","Prem.","ALL"],s:3}]},
+ park:{hint:"Any: Private→Friends→Search→Public. Tax auto. Public only 1.",warn:true,rows:[
+   {t:"sw",l:"Parking ON/OFF",on:false},
+   {t:"seg",l:"Mode",o:["Private","Friends","Public","Any"],s:3},
+   {t:"seg",l:"Fill",o:["One","ALL"],s:1},
+   {t:"sw",l:"Steal",on:false},{t:"sw",l:"Replace",on:false},{t:"sw",l:"Protect/Tax",on:false}]},
+ mine:{hint:"Uses only available mining items. ALL: Boom → Drill → Axe.",rows:[
+   {t:"sw",l:"Auto Mine ON/OFF",on:false},
+   {t:"seg",l:"Use Item",o:["Axe","Drill","Boom","ALL"],s:3}]},
+ snow:{hint:"Snow V1 uses Speed/Quick when unlocked. Heavy task controlled by Sheriff.",rows:[
+   {t:"sw",l:"Snow Auto",on:false},{t:"step",l:"Difficulty",v:1},
+   {t:"seg",l:"Mode",o:["Solo","Team"],s:0},{t:"seg",l:"Quick",o:["ON","OFF"],s:0},
+   {t:"seg",l:"Reward",o:["Skip","Assist","Raid"],s:2}]},
+ auto:{hint:"Work automates Workshop processing, Canteen auto-feed and ready food collection.",rows:[
+   {t:"sw",l:"Assist",on:false},{t:"sw",l:"Work",on:false},
+   {t:"on",l:"Auto Claim"},{t:"on",l:"Auto TASK"},{t:"sw",l:"ADS ON/OFF",on:false}]},
+ vip:{hint:"VIP Icon already fixed.",rows:[
+   {t:"on",l:"Appearance VIP"},{t:"on",l:"Skin VIP"},{t:"on",l:"Advanced Mount"},
+   {t:"on",l:"Artifact"},{t:"vip",l:"VIP Icon Unlock"}]},
+ sys:{hint:"Sheriff queues heavy auto tasks after boot delay.",warn:true,special:true},
+ speed:{hint:"Speed menu kept for useful speed controls.",rows:[
+   {t:"sw",l:"General Speed",on:false},{t:"sw",l:"Speed Lamp",on:false},
+   {t:"sw",l:"Farm Gold Speed",on:false},{t:"sw",l:"Remove Limit [BETA]",on:false},
+   {t:"sw",l:"Lite Mode",on:false},{t:"act",l:"Turn Toggles OFF"}]}
+};
+
+let st={theme:"gold",tab:"combat"};
+const $=s=>document.querySelector(s), menu=$("#menu");
+
+function sw(r,i){return `<div class="row"><span class="lb">${r.l}</span>
+  <button class="sw" role="switch" aria-checked="${r.on}" data-sw="${i}"><span class="t">${r.on?'ON':'OFF'}</span><span class="k">${r.on?'✓':''}</span></button></div>`;}
+function on(r){return `<div class="row"><span class="lb">${r.l}</span><span class="staticon">ON</span></div>`;}
+function vip(r){return `<div class="row"><span class="lb">${r.l}</span><span class="vipfix">FIXED</span></div>`;}
+function seg(r,i){return `<div class="row"><span class="lb">${r.l}</span>
+  <div class="seg">${r.o.map((o,k)=>`<button class="${k===r.s?'sel':''}" data-seg="${i}" data-k="${k}">${o}</button>`).join('')}</div></div>`;}
+function step(r,i){return `<div class="row"><span class="lb">${r.l}</span>
+  <div class="stepper"><button data-step="${i}" data-d="-1">−</button><span class="v" id="sv${i}">${r.v}</span><button data-step="${i}" data-d="1">+</button></div></div>`;}
+function act(r){return `<div class="row" style="justify-content:center"><button class="act">${r.l}</button></div>`;}
+
+function sysHTML(){
+  const th=[["blue","Blue"],["green","Green"],["gold","Gold"],["red","Red"],["violet","Violet"],["pink","Pink"]];
+  return `<div class="rows" style="gap:10px">
+    <div class="row"><span class="lb">Sheriff</span>
+      <button class="sw" role="switch" aria-checked="false" data-sw="sheriff"><span class="t">OFF</span><span class="k"></span></button></div>
+    <div class="acts">
+      <button class="act">Refresh License</button>
+      <button class="act filled" id="as">Auto Save: ON</button>
+      <button class="act">Hide Menu Icon</button>
+      <button class="act">Turn Toggles OFF</button></div>
+    <div class="pick"><span class="pl">Menu Color</span>
+      ${th.map(([v,n])=>`<button class="${st.theme===v?'sel':''}" data-th="${v}">${n}</button>`).join('')}</div>
+    <div class="pick"><span class="pl">Language</span>
+      <button class="sel">EN</button><button>PT</button><button>ES</button></div>
+  </div>`;
+}
+
+function render(){
+  $("#tabs").innerHTML=TABS.map(([k,n])=>`<button class="tab ${k===st.tab?'active':''}" data-tab="${k}">${n}</button>`).join('');
+  const tab=T[st.tab];let body;
+  if(tab.special) body=sysHTML();
+  else body=`<div class="rows">${tab.rows.map((r,i)=>({sw,on,vip,seg,step,act})[r.t](r,i)).join('')}</div>`;
+  $("#content").innerHTML=body+`<div class="hint ${tab.warn?'warn':'info'}">${tab.hint}</div>`;
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tab){st.tab=b.dataset.tab;render();return;}
+  if(b.dataset.sw!==undefined){const v=b.getAttribute("aria-checked")==="true";b.setAttribute("aria-checked",!v);
+    b.querySelector(".k").textContent=v?'':'✓';b.querySelector(".t").textContent=v?'OFF':'ON';
+    if(st.tab!=="sys"&&T[st.tab].rows[b.dataset.sw])T[st.tab].rows[b.dataset.sw].on=!v;return;}
+  if(b.dataset.seg!==undefined){T[st.tab].rows[b.dataset.seg].s=+b.dataset.k;render();return;}
+  if(b.dataset.step!==undefined){const r=T[st.tab].rows[b.dataset.step];r.v=Math.max(1,Math.min(20,r.v+ +b.dataset.d));$("#sv"+b.dataset.step).textContent=r.v;return;}
+  if(b.dataset.th){st.theme=b.dataset.th;menu.setAttribute("data-theme",st.theme);render();return;}
+  if(b.id==="as"){const o=b.textContent.includes("ON");b.textContent=o?"Auto Save: OFF":"Auto Save: ON";b.classList.toggle("filled",!o);}
+});
+render();
+</script>
+</body>
+</html>
